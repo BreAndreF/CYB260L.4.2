@@ -1,0 +1,80 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  CloudFormation template to create a VPC named VPC-brefor2413
+  in us-west-2 spanning three Availability Zones.
+
+Parameters:
+  VpcCidr:
+    Type: String
+    Default: 10.0.0.0/16
+    Description: CIDR block for the VPC
+
+Resources:
+
+  # VPC Resource
+  StudentVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: !Ref VpcCidr
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: VPC-brefor2413
+
+  # Public Subnet in us-west-2a
+  PublicSubnetA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref StudentVPC
+      AvailabilityZone: us-west-2a
+      CidrBlock: 10.0.1.0/24
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: PublicSubnet-us-west-2a
+
+  # Public Subnet in us-west-2b
+  PublicSubnetB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref StudentVPC
+      AvailabilityZone: us-west-2b
+      CidrBlock: 10.0.2.0/24
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: PublicSubnet-us-west-2b
+
+  # Public Subnet in us-west-2c
+  PublicSubnetC:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref StudentVPC
+      AvailabilityZone: us-west-2c
+      CidrBlock: 10.0.3.0/24
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: PublicSubnet-us-west-2c
+
+Outputs:
+  VPCId:
+    Description: ID of the created VPC
+    Value: !Ref StudentVPC
+
+  VPCName:
+    Description: Name tag of the VPC
+    Value: VPC-brefor2413
+
+  PublicSubnetAId:
+    Description: Public Subnet in us-west-2a
+    Value: !Ref PublicSubnetA
+
+  PublicSubnetBId:
+    Description: Public Subnet in us-west-2b
+    Value: !Ref PublicSubnetB
+
+  PublicSubnetCId:
+    Description: Public Subnet in us-west-2c
+    Value: !Ref PublicSubnetC
